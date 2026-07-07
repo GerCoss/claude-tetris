@@ -54,11 +54,52 @@
     </div>
 
     <div id="overlay" class="overlay hidden">
-      <div class="overlay-box">
-        <p id="overlay-title">GAME OVER</p>
-        <p id="overlay-score"></p>
-        <button id="restart-btn">Reiniciar</button>
+
+      <!-- Start screen section -->
+      <div id="start-screen" class="overlay-box">
+        <p class="overlay-title-text">¡BIENVENIDO!</p>
+        <div id="start-stats" class="hs-stats"></div>
+        <div id="start-hs-container" class="hs-container">
+          <p class="hs-heading">MEJORES PUNTUACIONES</p>
+          <table id="start-hs-table" class="hs-table">
+            <thead>
+              <tr><th>#</th><th>Nombre</th><th>Score</th><th>Líneas</th></tr>
+            </thead>
+            <tbody id="start-hs-body"></tbody>
+          </table>
+        </div>
+        <button id="play-btn" class="btn-primary">Jugar</button>
+        <button id="reset-btn-start" class="btn-secondary">Resetear records</button>
       </div>
+
+      <!-- Game over section -->
+      <div id="gameover-screen" class="overlay-box hidden">
+        <p id="overlay-title" class="overlay-title-text">GAME OVER</p>
+        <p id="overlay-score"></p>
+        <div id="gameover-session-stats" class="hs-stats"></div>
+        <div id="name-entry" class="name-entry hidden">
+          <p class="hs-new-label">Nuevo récord. Ingresa tu nombre:</p>
+          <input type="text" id="player-name" class="name-input" maxlength="12" placeholder="Tu nombre" />
+          <button id="save-btn" class="btn-primary">Guardar</button>
+        </div>
+        <div id="gameover-hs-container" class="hs-container">
+          <p class="hs-heading">MEJORES PUNTUACIONES</p>
+          <table id="gameover-hs-table" class="hs-table">
+            <thead>
+              <tr><th>#</th><th>Nombre</th><th>Score</th><th>Líneas</th></tr>
+            </thead>
+            <tbody id="gameover-hs-body"></tbody>
+          </table>
+        </div>
+        <button id="restart-btn">Reiniciar</button>
+        <button id="reset-btn-gameover" class="btn-secondary">Resetear records</button>
+      </div>
+
+      <!-- Pause section (reuses overlay-box) -->
+      <div id="pause-screen" class="overlay-box hidden">
+        <p id="pause-title" class="overlay-title-text pause-color">PAUSA</p>
+      </div>
+
     </div>
   </div>
 
