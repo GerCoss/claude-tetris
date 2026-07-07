@@ -146,6 +146,20 @@ kbd {
   color: var(--kbd-color);
 }
 
+/* ---- Skin selector ---- */
+#skin-select {
+  background: var(--canvas-bg);
+  border: 1px solid var(--canvas-border);
+  color: var(--value-color);
+  font-size: 11px;
+  outline: none;
+  padding: 4px 6px;
+  border-radius: 3px;
+  cursor: pointer;
+  font-family: 'Courier New', Courier, monospace;
+  letter-spacing: 1px;
+}
+
 /* ---- Theme toggle ---- */
 .theme-toggle {
   flex-direction: row;

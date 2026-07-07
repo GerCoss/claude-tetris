@@ -4,16 +4,24 @@ const COLS = 10;
 const ROWS = 20;
 const BLOCK = 30;
 
-const COLORS = [
-  null,
-  '#4dd0e1', // I - cyan
-  '#ffd54f', // O - yellow
-  '#ba68c8', // T - purple
-  '#81c784', // S - green
-  '#e57373', // Z - red
-  '#90caf9', // J - pale blue
-  '#ffb74d', // L - orange
-];
+const SKIN_COLORS = {
+  retro:  [null, '#4dd0e1', '#ffd54f', '#ba68c8', '#81c784', '#e57373', '#90caf9', '#ffb74d', '#b0bec5'],
+  neon:   [null, '#00ffff', '#ffff00', '#ff00ff', '#00ff88', '#ff4444', '#4488ff', '#ff8800', '#ccccdd'],
+  pastel: [null, '#b2ebf2', '#fff9c4', '#e1bee7', '#c8e6c9', '#ffcdd2', '#bbdefb', '#ffe0b2', '#e0e0e0'],
+  pixel:  [null, '#4dd0e1', '#ffd54f', '#ba68c8', '#81c784', '#e57373', '#90caf9', '#ffb74d', '#b0bec5'],
+};
+
+let activeSkin = 'retro';
+
+// Load saved skin from localStorage
+try {
+  const saved = localStorage.getItem('tetris.skin');
+  if (saved && SKIN_COLORS[saved]) activeSkin = saved;
+} catch (_) {}
+
+function getSkinColors() {
+  return SKIN_COLORS[activeSkin];
+}
 
 const PIECES = [
   null,
@@ -158,13 +166,61 @@ function updateHUD() {
 
 function drawBlock(context, x, y, colorIndex, size, alpha) {
   if (!colorIndex) return;
-  const color = COLORS[colorIndex];
+  const color = getSkinColors()[colorIndex];
+  const bx = x * size + 1;
+  const by = y * size + 1;
+  const bw = size - 2;
+  const bh = size - 2;
   context.globalAlpha = alpha ?? 1;
-  context.fillStyle = color;
-  context.fillRect(x * size + 1, y * size + 1, size - 2, size - 2);
-  // highlight
-  context.fillStyle = 'rgba(255,255,255,0.12)';
-  context.fillRect(x * size + 1, y * size + 1, size - 2, 4);
+
+  if (activeSkin === 'neon') {
+    context.shadowColor = color;
+    context.shadowBlur = 14;
+    context.fillStyle = color;
+    context.fillRect(bx, by, bw, bh);
+    context.shadowBlur = 0;
+    context.shadowColor = 'transparent';
+  } else if (activeSkin === 'pastel') {
+    const r = 5;
+    context.fillStyle = color;
+    context.beginPath();
+    if (context.roundRect) {
+      context.roundRect(bx, by, bw, bh, r);
+    } else {
+      // manual rounded rect fallback
+      context.moveTo(bx + r, by);
+      context.lineTo(bx + bw - r, by);
+      context.arcTo(bx + bw, by, bx + bw, by + r, r);
+      context.lineTo(bx + bw, by + bh - r);
+      context.arcTo(bx + bw, by + bh, bx + bw - r, by + bh, r);
+      context.lineTo(bx + r, by + bh);
+      context.arcTo(bx, by + bh, bx, by + bh - r, r);
+      context.lineTo(bx, by + r);
+      context.arcTo(bx, by, bx + r, by, r);
+      context.closePath();
+    }
+    context.fill();
+    // lighter highlight strip for pastel
+    context.fillStyle = 'rgba(255,255,255,0.08)';
+    context.fillRect(bx, by, bw, 4);
+  } else if (activeSkin === 'pixel') {
+    context.fillStyle = color;
+    context.fillRect(bx, by, bw, bh);
+    // dither dot pattern every 4px
+    context.fillStyle = 'rgba(0,0,0,0.25)';
+    for (let dy = 0; dy < bh; dy += 4) {
+      for (let dx = 0; dx < bw; dx += 4) {
+        context.fillRect(bx + dx, by + dy, 1, 1);
+      }
+    }
+  } else {
+    // retro: flat fill + highlight strip
+    context.fillStyle = color;
+    context.fillRect(bx, by, bw, bh);
+    context.fillStyle = 'rgba(255,255,255,0.12)';
+    context.fillRect(bx, by, bw, 4);
+  }
+
   context.globalAlpha = 1;
 }
 
@@ -306,6 +362,23 @@ const themeToggle = document.getElementById('theme-toggle');
 themeToggle.addEventListener('change', () => {
   document.body.classList.toggle('light-mode', themeToggle.checked);
   if (!gameOver && !paused) draw();
+});
+
+function applyNeonCanvasBg(isNeon) {
+  canvas.style.background = isNeon ? '#000000' : '';
+  nextCanvas.style.background = isNeon ? '#000000' : '';
+}
+
+const skinSelect = document.getElementById('skin-select');
+skinSelect.value = activeSkin;
+applyNeonCanvasBg(activeSkin === 'neon');
+
+skinSelect.addEventListener('change', () => {
+  activeSkin = skinSelect.value;
+  try { localStorage.setItem('tetris.skin', activeSkin); } catch (_) {}
+  applyNeonCanvasBg(activeSkin === 'neon');
+  draw();
+  drawNext();
 });
 
 init();
