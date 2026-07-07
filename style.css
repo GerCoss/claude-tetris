@@ -255,3 +255,81 @@ kbd {
 #restart-btn:hover {
   background: #9bbdff;
 }
+
+/* ---- Pause menu ---- */
+.overlay-title-text {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  color: #7aa2f7;
+}
+
+.pause-btn {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid #3a3a5a;
+  border-radius: 6px;
+  padding: 8px 28px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 1px;
+  width: 180px;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.pause-btn:hover {
+  background: rgba(122, 162, 247, 0.15);
+  border-color: #7aa2f7;
+}
+
+.controls-detail {
+  border: 1px solid #3a3a5a;
+  border-radius: 6px;
+  padding: 10px 16px;
+  width: 180px;
+}
+
+.controls-detail ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.controls-detail li {
+  font-size: 12px;
+  color: var(--control-color);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.controls-detail.hidden {
+  display: none;
+}
+
+.level-select-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 180px;
+  justify-content: space-between;
+}
+
+.level-label {
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--label-color);
+  font-weight: 600;
+}
+
+#start-level-select {
+  background: var(--kbd-bg);
+  color: var(--text);
+  border: 1px solid var(--kbd-border);
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
