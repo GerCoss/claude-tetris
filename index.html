@@ -54,7 +54,45 @@
     </div>
 
     <div id="overlay" class="overlay hidden">
-      <div class="overlay-box">
+      <!-- Pause menu -->
+      <div id="pause-content" class="overlay-box">
+        <p class="overlay-title-text">PAUSA</p>
+        <button class="pause-btn" id="resume-btn">Reanudar</button>
+        <button class="pause-btn" id="pause-restart-btn">Reiniciar</button>
+        <button class="pause-btn" id="controls-btn">Ver controles</button>
+        <div id="controls-detail" class="controls-detail hidden">
+          <ul>
+            <li><kbd>←</kbd><kbd>→</kbd> Mover</li>
+            <li><kbd>↑</kbd><kbd>X</kbd> Rotar</li>
+            <li><kbd>↓</kbd> Bajar</li>
+            <li><kbd>Space</kbd> Caída</li>
+            <li><kbd>P</kbd><kbd>Esc</kbd> Pausa</li>
+          </ul>
+        </div>
+        <div class="level-select-row">
+          <label class="level-label" for="start-level-select">Nivel inicial:</label>
+          <select id="start-level-select">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+            <option value="7">7</option>
+            <option value="8">8</option>
+            <option value="9">9</option>
+            <option value="10">10</option>
+            <option value="11">11</option>
+            <option value="12">12</option>
+            <option value="13">13</option>
+            <option value="14">14</option>
+            <option value="15">15</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Game over -->
+      <div id="gameover-content" class="overlay-box hidden">
         <p id="overlay-title">GAME OVER</p>
         <p id="overlay-score"></p>
         <button id="restart-btn">Reiniciar</button>
